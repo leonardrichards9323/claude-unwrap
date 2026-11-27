@@ -20,7 +20,7 @@
 Open Claude Code in an empty folder and paste:
 
 ```
-Clone https://github.com/<owner>/claude-unwrap into this folder, read UNWRAP.md there, and follow it.
+Clone https://github.com/leonardrichards9323/claude-unwrap into this folder, read UNWRAP.md there, and follow it.
 ```
 
 Claude audits what you already have, asks what you want until it is clear, draws the setup it proposes, searches the web and GitHub for skills that fit your goals, and installs only what you say yes to. About an hour. It never sees a password; it walks you through the few things only you can do.
