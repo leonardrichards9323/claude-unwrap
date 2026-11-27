@@ -1,0 +1,15 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/check-kit.sh
+      # check-text.sh also applies standards/rules.d/*.rule (data, via scripts/run-rules.sh).
+      - run: bash scripts/check-text.sh

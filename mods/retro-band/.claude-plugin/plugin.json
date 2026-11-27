@@ -1,0 +1,7 @@
+{
+  "name": "retro-band",
+  "version": "0.1.0",
+  "description": "Spots a correction in the owner's prompt and offers, above the prompt, to turn it into a fix via the feedback-to-skill-loop skill. Repeats merge into one row with a count.",
+  "author": { "name": "claude-unwrap contributors" },
+  "types": "./types/index.d.ts"
+}

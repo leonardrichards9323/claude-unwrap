@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/team/kit/corrections/capture-correction.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

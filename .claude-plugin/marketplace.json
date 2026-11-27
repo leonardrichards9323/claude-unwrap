@@ -1,0 +1,54 @@
+{
+  "name": "unwrap",
+  "owner": { "name": "claude-unwrap contributors" },
+  "metadata": {
+    "description": "claude-unwrap: the unwrap plugin (skills, role agents, correction hook) plus reviewed, pinned Claude Code mods. Sources and licences: docs/CATALOG.md."
+  },
+  "plugins": [
+    {
+      "name": "unwrap",
+      "source": "./plugins/unwrap",
+      "description": "Guided setup of a team-of-agents Claude workflow: audit, goal grill, discover, install, team, verify. Also the standing skills (build-flow, delegate, learn, house-design, vet-before-install, cloud-routines, writing-for-agents) and role agents."
+    },
+    {
+      "name": "blast-radius",
+      "source": "./mods/blast-radius",
+      "description": "Holds risky deletes and force-pushes and shows what they would change, with Proceed and Cancel. Anthropic playground sample, Apache-2.0."
+    },
+    {
+      "name": "token-weather",
+      "source": "./mods/token-weather",
+      "description": "Live context-window meter above the prompt. Anthropic playground sample, Apache-2.0."
+    },
+    {
+      "name": "replay-theater",
+      "source": "./mods/replay-theater",
+      "description": "Replays each file edit Claude made in the last turn. Anthropic playground sample, Apache-2.0."
+    },
+    {
+      "name": "savvy-progress",
+      "source": "./mods/savvy-progress",
+      "description": "Progress bar and live subagent panel with model and rough cost. MIT (JohnnyVizz/claude-kit)."
+    },
+    {
+      "name": "cache-tax",
+      "source": "./mods/cache-tax",
+      "description": "Warns before a cold-cache send with its estimated cost. Set Auto keepwarm OFF after install. MIT (karanb192/cache-tax)."
+    },
+    {
+      "name": "agent-graph",
+      "source": "./mods/agent-graph",
+      "description": "Live Agents pane: every subagent this session spawned, as an animated fan-out tree. /agents-graph show|hide. MIT."
+    },
+    {
+      "name": "retro-band",
+      "source": "./mods/retro-band",
+      "description": "Spots a correction in the owner's prompt and offers, above the prompt, to turn it into a fix through the learn skill. MIT."
+    },
+    {
+      "name": "session-ledger",
+      "source": "./mods/session-ledger",
+      "description": "At session end or /ledger, appends completed tasks to wiki/log.md of the repo, or of the Home Repo set in its options. No model calls. MIT."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Raw outside text and secrets never go into Git (standards/SECURITY.md)
+signals/
+corrections/queue.jsonl
+corrections/queue.jsonl.*
+.env
+*.local.md
+node_modules/

@@ -1,0 +1,15 @@
+{
+  "name": "session-ledger",
+  "version": "0.1.0",
+  "description": "At session end (or /ledger) appends one dated line per completed task to wiki/log.md of the session's repo, or to the Home Repo's log with the repo name. No model calls.",
+  "author": { "name": "claude-unwrap contributors" },
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "homeRepo": {
+      "type": "string",
+      "title": "home repo folder",
+      "description": "Full path to the Home Repo checkout, used when the session's repo has no wiki/ folder. Empty: such sessions are skipped.",
+      "default": ""
+    }
+  }
+}
