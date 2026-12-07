@@ -5,9 +5,20 @@ permissions:
 jobs:
   text:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned 2026-11-28
         with:
           persist-credentials: false
+      - run: bash scripts/check-kit.sh
+      # check-text.sh also applies standards/rules.d/*.rule (data, via scripts/run-rules.sh).
+      # This is the green CI an automatic rules-only merge requires.
       - run: bash scripts/check-text.sh
+      # The setup manifest (SETUP.md) names every plugin, skill, role file, hook script, script and
+      # routine, and nothing that is gone (ADR 0022). The tests plant each kind of drift.
+      - run: bash scripts/setup-check.sh --drift
+      - run: bash scripts/tests/test-setup-check.sh
+      # The public copy (claude-unwrap) is written from the shared rows; the test runs only where that script exists.
+      - run: if [ -f scripts/unwrap-export.py ]; then bash scripts/tests/test-unwrap-export.sh; fi
+      # The code graph install is hash-locked outside pyproject.toml, so audit its lock file here (standards/CODE-GRAPH.md).
+      - run: pipx run pip-audit==2.10.1 -r team/kit/scripts/graphify-requirements.txt --require-hashes --disable-pip

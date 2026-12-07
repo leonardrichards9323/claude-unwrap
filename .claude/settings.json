@@ -1,0 +1,134 @@
+{
+  "enabledPlugins": {
+    "blast-radius@home-mods": true,
+    "token-weather@home-mods": true,
+    "replay-theater@home-mods": true,
+    "savvy-progress@home-mods": true,
+    "cache-tax@home-mods": true,
+    "cc-plugin-you-should-know@builtin": true,
+    "retro-band@home-mods": true,
+    "impeccable@home-mods": true
+  },
+  "extraKnownMarketplaces": {
+    "home-mods": {
+      "source": {
+        "source": "github",
+        "repo": "OWNER/HOME-REPO"
+      }
+    }
+  },
+  "env": {
+    "IMPECCABLE_NO_TELEMETRY": "1",
+    "IMPECCABLE_NO_UPDATE_CHECK": "1",
+    "IMPECCABLE_NO_SWITCH_SYNC": "1",
+    "IMPECCABLE_HOOK_DISABLED": "1",
+    "GRAPHIFY_BACKEND": "none",
+    "GRAPHIFY_QUERY_LOG_DISABLE": "1"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/team/kit/scripts/release-gates.sh\" hook",
+            "timeout": 10,
+            "statusMessage": "Release gates"
+          }
+        ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/team/kit/scripts/release-gates.sh\" hook",
+            "timeout": 10,
+            "statusMessage": "Impeccable hosts reminder"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/team/kit/scripts/graphify-guard.sh\" search",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/team/kit/scripts/graphify-guard.sh\" read",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/team/kit/scripts/release-gates.sh\" hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/team/kit/scripts/graphify-session.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/team/kit/scripts/graphify-guard.sh\" compact",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force)",
+      "Bash(git push * -f)",
+      "Bash(git push origin main)",
+      "Bash(git push origin HEAD:main)",
+      "Bash(git push origin main:main)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *pulls/*/merge*)",
+      "Bash(gh api *auto_merge*)",
+      "Bash(gh repo delete *)",
+      "Bash(*api.render.com*)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.production)",
+      "Read(**/*.pem)",
+      "Read(~/.ssh/**)",
+      "Bash(cat *.env)",
+      "Bash(cat .env*)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf $HOME*)",
+      "Bash(rm -rf ..*)"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# The error-level slop rules, the same as team/kit/scripts/slop-check.sh (standards/GATES.md).
+# Go RE2 syntax: no back-references, no lookahead. Keep the two files in step.
+# Dashes and emoji live in Symbols.yml: they need nonword: true to match.
+extends: existence
+message: "AI tell: '%s'"
+level: error
+ignorecase: true
+scope: text
+tokens:
+  - '^(great|excellent|fantastic|wonderful|good) (question|point|idea|catch)'
+  - '^(certainly|absolutely|of course|sure thing)[!,.]'
+  - '\b(delv(e|es|ed|ing)|tapestry|multifaceted|pivotal|myriad|realm of|seamless(ly)?|holistic|elevate your)\b'
+  - "\\b(it('s| is) (important|worth|crucial|essential) to (note|remember|mention|understand)|it should be noted|needless to say)\\b"
+  - '^(in (summary|conclusion)|to sum up|to summari[sz]e|overall|ultimately|in essence)[,:]'
+  - "\\b(in today's (fast-paced|digital|ever-changing|competitive)|ever-evolving|rapidly evolving|ever-changing landscape|in the (world|realm) of)\\b"
+  - '\b(i hope this helps|let me know if|feel free to|as an ai\b|happy to help|here is (a|the) (revised|updated))\b'

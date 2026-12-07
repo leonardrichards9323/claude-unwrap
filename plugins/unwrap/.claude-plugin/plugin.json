@@ -1,7 +1,0 @@
-{
-  "name": "unwrap",
-  "version": "1.0.0",
-  "description": "Guided setup of a team-of-agents Claude workflow with a learning loop, plus the standing skills and role agents it installs.",
-  "author": { "name": "claude-unwrap contributors" },
-  "license": "MIT"
-}

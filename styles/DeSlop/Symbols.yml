@@ -1,0 +1,11 @@
+# Em and en dashes and decorative emoji. Kept apart from Tells.yml because Vale wraps tokens
+# in word boundaries unless nonword is true, and a dash or an emoji is not a word.
+# Non-ASCII characters are written as \x{...} code points so this file stays plain ASCII.
+extends: existence
+message: "AI tell: '%s' (plain hyphens, no emoji)"
+level: error
+nonword: true
+scope: text
+tokens:
+  - '\x{2014}|\x{2013}'
+  - '\x{2705}|\x{274c}|\x{1F680}|\x{2728}|\x{1F4A1}|\x{1F3AF}|\x{1F525}|\x{1F4CC}|\x{26a1}|\x{1F31F}|\x{1F4AA}|\x{1F449}'

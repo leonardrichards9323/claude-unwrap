@@ -1,9 +1,12 @@
-# Raw outside text and secrets never go into Git
+__pycache__/
+*.pyc
+
+# Raw outside text (team/kit/corrections/README.md, docs/agents/signals.md)
 signals/
 corrections/queue.jsonl
-corrections/queue.jsonl.*
-.env
-*.local.md
-node_modules/
-dist/
-*.zip
+corrections/queue.jsonl.1
+audit/
+audit-out/
+
+# Code graph (standards/CODE-GRAPH.md)
+graphify-out/

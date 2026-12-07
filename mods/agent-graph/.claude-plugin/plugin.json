@@ -1,1 +1,0 @@
-{ "name": "agent-graph", "version": "0.1.0", "description": "Live Agents pane: every subagent this session spawned, as a colourful animated fan-out tree", "author": { "name": "claude-unwrap contributors" }, "types": "./types/index.d.ts" }
