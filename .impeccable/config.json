@@ -1,0 +1,11 @@
+{
+  "telemetry": false,
+  "updateCheck": false,
+  "hook": {
+    "enabled": false
+  },
+  "reports": {
+    "enabled": true,
+    "commit": false
+  }
+}

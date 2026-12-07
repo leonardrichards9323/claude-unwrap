@@ -1,0 +1,12 @@
+# The warning-level slop rules: they also hit honest writing, so a person judges them.
+extends: existence
+message: "Possible AI tell, judge it: '%s'"
+level: warning
+ignorecase: true
+scope: text
+tokens:
+  - "\\b(isn't|is not|not just|not only|not merely|wasn't)\\b[^.!?]{1,60}[,;] ?(it's|it is|but|this is)\\b"
+  - '\b(game-?changer|cutting-edge|world-class|best-in-class|state-of-the-art|groundbreaking|revolutionary|transformative|next-level|unlock(s|ed|ing)? (the )?(power|potential))\b'
+  - "\\b(here's the (thing|catch|kicker)|the (truth|reality) is|let's (dive|unpack|break (it|this) down)|let me (be clear|explain))\\b"
+  - '\b(serves as|stands as|acts as|is a testament to|plays an? (crucial|vital|key|pivotal|important) role)\b'
+  - "\\bwhether you('re| are) [^.,]{1,50} or [^.,]{1,50}[,.]"

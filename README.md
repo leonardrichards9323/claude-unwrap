@@ -1,19 +1,6 @@
-<div align="center">
-
 # claude-unwrap
 
-**Hand Claude one link. Unwrap a team of agents with a learning loop, built around your goals, with your consent at every step.**
-
-[![checks](https://img.shields.io/badge/checks-no%20em%20dashes%2C%20pinned%20sources-2ea44f)](docs/CATALOG.md)
-[![licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
-[![surface](https://img.shields.io/badge/Claude%20Code-desktop%20%7C%20terminal%20%7C%20cloud-6f42c1)](docs/GUIDE.md)
-[![also](https://img.shields.io/badge/claude.ai-single--file%20skills-orange)](exports/)
-
-[Guide](docs/GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Catalog](docs/CATALOG.md) · [Lessons](docs/LESSONS.md) · [Share it](docs/SHARING.md) · [FAQ](docs/FAQ.md) · [Landing page](docs/index.html)
-
-</div>
-
----
+A software factory for Claude Code, installed from one line. A small team of agents builds each ticket test-first, a blind tester writes the acceptance tests, separate code, security and design reviewers read the diff, gates run on every pull request, and nothing that cannot be undone happens without you.
 
 ## The one line
 
@@ -23,163 +10,41 @@ Open Claude Code in an empty folder and paste:
 Clone https://github.com/leonardrichards9323/claude-unwrap into this folder, read UNWRAP.md there, and follow it.
 ```
 
-Claude audits what you already have, asks what you want until it is clear, draws the setup it proposes, searches the web and GitHub for skills that fit your goals, and installs only what you say yes to. About an hour. It never sees a password; it walks you through the few things only you can do.
+Claude makes the folder your own private Home Repo, runs the install script, checks every item against the manifest, and walks you through the few steps only a person can do (sign-ins, secrets, GitHub and cloud settings). It never sees a password.
 
-## What unfolds
+## What you get
 
-```mermaid
-flowchart LR
-    A([You paste one line]) --> B[Consent]
-    B --> C[Audit<br/>what you have]
-    C --> D[Goals<br/>grilled in rounds]
-    D --> E[Map<br/>see it before building]
-    E --> F[Discover<br/>web, GitHub, directories]
-    F --> G[Access<br/>browser, folders, keys]
-    G --> H[Install<br/>Home Repo, packs, mods]
-    H --> I[Team<br/>roles, routing, brakes]
-    I --> J[Verify]
-    J --> K[First real run]
-    K --> L([Hand-off report + first lesson])
-    style A fill:#1f6feb,color:#fff,stroke:none
-    style L fill:#2ea44f,color:#fff,stroke:none
-    style E fill:#f0b429,color:#000,stroke:none
-```
+| Part | Where | What it does |
+|---|---|---|
+| The work graph | `team/TEAM.md`, `team/kit/` | Plan, Build and Test in parallel, Merge, Review, Verify, Ship, Learn. One ticket per fresh session. |
+| Roles | `team/kit/.claude/agents/` | Planner, Builder, Tester, Code reviewer, Security reviewer, Design reviewer, Verifier, Merger, Learner. Each has the least tools it needs. |
+| Security steps | `standards/SECURITY.md`, `team/kit/scripts/` | A security review on every pull request, a threat model per spec, secret scan, dependency audit, static analysis, protected paths, deny rules for force pushes and merges. |
+| Reviewer steps | `team/kit/docs/agents/graph.md` | Reviewers read only the diff in a fresh context. A check must be shown to fail before it counts. An independent verdict is tied to the exact commit. |
+| Release gates | `standards/GATES.md` | Design, security and slop audits before anything ships. |
+| The manifest | `SETUP.md` | One row for everything the setup is made of, with the decision behind it. `scripts/setup-check.sh` tests each row, and CI fails when the repo and the manifest disagree. |
+| Skills | `skills/`, `team/kit/.claude/skills/` | Grill first, build flow, block design, principles, bakeoff, interrogate, UI and UX design, and pinned third-party skills. |
+| Mods | `mods/` | Reviewed, pinned Claude Code mods. |
+| Code graph | `standards/CODE-GRAPH.md` | An offline code graph in every repo, so agents find code without reading whole folders. |
 
-Nothing installs before the Map is approved. Every name, path, voice rule and default comes out of the interview, not out of this repo.
+A code repo gets the kit with `bash scripts/sync-team.sh <path to the repo>`.
 
-## The team you end up with
+## How it works
 
-```mermaid
-flowchart TB
-    subgraph PLAN[Plan]
-        P[Planner<br/>Opus · grills you, spec, tickets]
-    end
-    subgraph BUILD[Build and Test in parallel]
-        B[Builder<br/>Sonnet · test-first on a branch]
-        T[Tester<br/>Sonnet · tests from the ticket alone]
-    end
-    subgraph MERGE[Merge]
-        M[Merge station script<br/>tests + gates, 3 fix rounds max]
-    end
-    subgraph REVIEW[Review in parallel, fresh contexts]
-        CR[Code reviewer<br/>Opus · Read, Grep, Glob only]
-        SR[Security reviewer<br/>Opus · Read, Grep, Glob only]
-    end
-    subgraph SHIP[Ship]
-        MG[Merger<br/>checks, hands you the PR]
-        YOU((You merge))
-    end
-    subgraph LEARN[Learn, daily]
-        LR[Learner<br/>signals to lessons]
-    end
-    P --> B
-    P --> T
-    B --> M
-    T --> M
-    M -- red --> B
-    M -- green --> CR
-    M -- green --> SR
-    CR -- must-fix --> B
-    SR -- blocker --> B
-    CR --> MG
-    SR --> MG
-    MG --> YOU
-    YOU --> LR
-    LR -. checks, hooks, rules, tickets .-> P
-    style YOU fill:#f0b429,color:#000,stroke:none
-```
+1. You describe what you want. The Planner asks you the open decisions, writes the spec, and cuts tickets after you approve it.
+2. One session takes one ticket: it builds test-first while the Tester writes acceptance tests from the ticket alone.
+3. The merge station runs the tests and gates. Three fix rounds at most, then it stops and tells you why.
+4. Code, security and (for UI) design reviewers read the diff. Every blocking finding is fixed before the pull request reaches you.
+5. You merge. Agents may merge routine tickets only after you switch that on, and only with an independent pass for that exact commit (`docs/adr/0019`).
+6. Once a day the Learner turns review findings, failed gates and your corrections into checks and rules.
 
-**The agent that writes is never the agent that checks.** The Tester never sees the Builder's work. Reviewers cannot run anything. Agent-written code waits for a human; only declarative check rules land on their own ([why](docs/adr-why-a-human-merges.md)).
+## What is yours
 
-## The learning loop
+Scope, approving specs, merging, secrets, and every one-way door: anything that sends, publishes, deletes, spends or contacts a customer.
 
-```mermaid
-flowchart LR
-    C1[Your correction in chat] -->|prompt hook, no model call| Q[(corrections queue)]
-    C2[Review findings] --> S
-    C3[Failed gates, fix rounds] --> S
-    C4[Cost, real-world results] --> S
-    Q --> S[Daily signals script<br/>quiet day = nothing runs]
-    S --> L[Learner<br/>cluster by cause, evidence bar]
-    L --> K[check<br/>rule file or script]
-    L --> H[hook<br/>blocks an action]
-    L --> R[rule<br/>one testable sentence]
-    L --> TK[ticket<br/>cause is in the product]
-    K -. passes on current code .-> AUTO[merges on its own]
-    H --> PR[pull request you merge]
-    R --> PR
-    TK --> Q2[ticket queue]
-    PR --> W[weekly: did it work?]
-    AUTO --> W
-    style C1 fill:#1f6feb,color:#fff,stroke:none
-    style W fill:#2ea44f,color:#fff,stroke:none
-```
+## Third-party work in this repo
 
-One correction from you is enough evidence for a lesson. Every lesson carries the terms to measure it by; a rule that does nothing twice is proposed for removal.
-
-## What is installed, layer by layer
-
-```mermaid
-flowchart TB
-    subgraph HOME[Your private Home Repo, the single source of truth]
-        A1[AGENTS.md · pointers only]
-        A2[GLOSSARY.md · your words]
-        A3[docs/decisions · who decided what]
-        A4[standards · checks, review rules, security]
-        A5[lessons · the ledger]
-        A6[team/kit · roles, skills, scripts, routines]
-        A7[wiki/log.md · dated history]
-    end
-    subgraph CODE[Each code repo]
-        B1[kit synced in]
-        B2[stations.md · what each step means here]
-        B3[gates on every PR]
-    end
-    subgraph CC[Claude Code]
-        C1[unwrap plugin · skills + role agents + hook]
-        C2[mods · context meter, agent graph, blast radius,<br/>subagent panel, cache warning, replay, correction band, ledger]
-        C3[vetted packs · Superpowers, Matt Pocock, Anthropic, yours]
-    end
-    subgraph CHAT[claude.ai]
-        D1[single-file skills]
-        D2[Project pointing at the Home Repo]
-    end
-    HOME -- sync-kit.sh --> CODE
-    CC -- reads --> HOME
-    CHAT -- GitHub connector --> HOME
-```
-
-| Layer | What you get |
-|---|---|
-| Routing | Medium effort by default. Cheapest model for mechanical work, Sonnet for routine runs, Opus for grilling, design and review. High effort only for verification, research and hard debugging. Inside your plan, no paid extra usage. |
-| Dashboards | Context meter, live subagent panel with model and cost, agent graph pane, holds on risky deletes and force pushes, cold-cache cost warning, edit replay, correction band, session ledger, daily brief. |
-| Discovery | Searches the web, GitHub topics and the known skill directories for packs, mods, workflows, MCP servers and optimizations that fit your goals. Each is read before it is proposed: commit, licence, cost, verdict. |
-| Access | Browser extension and per-site cookie import, folder access, connectors, MCP servers and keys, each explained, done by you, checked by Claude. |
-| Profiles | Starting points for app developers, UI/UX designers and marketing agencies, shown as proposals in the Map, never applied silently. |
-
-## Why it looks like this
-
-Built from one operator's setup after a month of running products, media work and a Home Repo with an agent engineering team. Everything personal was removed; the shape, the questions, the standards and the traps stayed. The traps are in [LESSONS.md](docs/LESSONS.md), with dates. The components are in [CATALOG.md](docs/CATALOG.md), with sources, licences and pinned commits. The design record is [DESIGN.md](docs/DESIGN.md).
-
-## Repo map
-
-```
-UNWRAP.md                 the bootstrap Claude reads first
-plugins/unwrap/           the plugin: skills (unwrap, setup-audit, goal-grill, discover, build-flow,
-                          delegate, learn, house-design, vet-before-install, ...), role agents, a prompt hook
-templates/home-repo/      the Home Repo template, placeholders filled by the interview
-templates/profiles/       starting points per kind of work
-templates/code-repo/      what every code repo gets
-mods/                     reviewed, pinned mods this repo serves as a marketplace
-exports/                  single-file copies of the skills for claude.ai
-docs/                     guide, architecture, catalog, lessons, sharing, human-only list, FAQ, design, landing page
-scripts/                  audit, install, new home repo, export, bundle, checks
-```
-
-## Share it
-
-Three routes, in [SHARING.md](docs/SHARING.md): the one line (recommended), a zip from `scripts/make-bundle.sh`, or single-file skills for claude.ai chat. Fork it, keep it free of personal values, run `bash scripts/check-text.sh`, tag a release. Turn on GitHub Pages from the `docs/` folder to publish the landing page.
+Each is a pinned, reviewed copy with its licence beside it: Matt Pocock's engineering skills (`skills/vendor/mattpocock`), humanizer (`skills/vendor/humanizer`), grill-with-ui (`skills/vendor/grill-with-ui`), Impeccable (`mods/vendor/impeccable`), Cache Tax, Savvy Progress, and three Anthropic sample mods (`mods/vendor/`). The engineering principles draw on Lauren Tan's pstack and on 100x-engineer-skill (`docs/adr/0021`). See `mods/README.md` and each `PINNED.md`.
 
 ## Licence
 
-MIT for the kit. Each vendored mod and referenced pack keeps its own licence: see [CATALOG.md](docs/CATALOG.md) and the `LICENSE` files beside each mod.
+MIT for this repo's own files (`LICENSE`). Third-party folders keep their own licences.

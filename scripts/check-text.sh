@@ -21,6 +21,6 @@ for f in $(git ls-files 'standards/CHECKS.md'); do
 done
 # Learned rules (standards/rules.d/*.rule) are data: scripts/run-rules.sh validates
 # them and applies each with grep -E. Nothing in them is ever run.
-if [ -f scripts/run-rules.sh ]; then bash scripts/run-rules.sh || fail=1; fi
+bash scripts/run-rules.sh || fail=1
 [ $fail -eq 0 ] && echo "All checks passed"
 exit $fail

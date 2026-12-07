@@ -1,0 +1,118 @@
+name: gates
+on:
+  pull_request:
+    # ready_for_review: a draft skips the heavy job below, so it runs once the draft is marked ready.
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  repo-checks:
+    name: Data and text check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # check-repo.sh also applies standards/rules.d/*.rule (data, via scripts/run-rules.sh).
+      # This is the green CI an automatic rules-only merge requires.
+      - run: bash scripts/check-repo.sh
+      # The owner merges by rebase only. A merge commit on a pull request branch makes GitHub
+      # refuse the rebase merge ("This branch can't be rebased"; PR 284, 2026-11-28).
+      - name: No merge commits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # No fetch: the checkout keeps no credentials. On a pull request it is GitHub's test merge, whose first
+          # parent is the base tip and second the pull request head, and fetch-depth 0 brings the full history.
+          if [ "$(git rev-parse -q --verify 'HEAD^2' || true)" = "$HEAD_SHA" ]; then
+            merges=$(git rev-list --merges 'HEAD^1..HEAD^2')
+          else
+            merges=$(git rev-list --merges "origin/$BASE_REF..$HEAD_SHA")
+          fi
+          if [ -n "$merges" ]; then
+            echo "::error::This branch has merge commits: $merges. Update it by rebasing onto $BASE_REF, never by merging."
+            exit 1
+          fi
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  python:
+    name: Tests, lint, audit, security analysis
+    # Skipped on draft pull requests to save Actions minutes; it runs when the draft is marked ready.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          if [ -f scripts/ci-install.sh ]; then bash scripts/ci-install.sh; else pip install -e ".[dev]"; fi
+          pip install ruff==0.17.6 bandit==1.9.4 pip-audit==2.10.1
+      - name: Lint
+        run: ruff check .
+      # A repo with its own Postgres job (gates-repo.yml) runs every test there, the SQL ones
+      # included, so this job does not run the same suite a second time.
+      - name: Tests
+        if: hashFiles('.github/workflows/gates-repo.yml') == ''
+        run: pytest -q
+      - name: Dependency audit
+        run: pip-audit .
+      - name: Security analysis
+        run: bandit -q -ll -r $(ls -d app src scripts 2>/dev/null)
+  semgrep:
+    name: Semgrep security scan
+    # Lean setup audit (the owner, 2026-12-01): Semgrep ran only on the owner's PC. Here it runs on every
+    # pull request. It fails on findings this change adds; findings already on main are a ticket, so
+    # turning the gate on cannot turn every open pull request red. Same command as standards/GATES.md.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install semgrep==1.187.0
+      - name: Scan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          base=()
+          if [ -n "$BASE_SHA" ] && git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            base=(--baseline-commit "$BASE_SHA")
+          fi
+          semgrep scan --metrics=off --disable-version-check --oss-only --error \
+            --severity WARNING --severity ERROR \
+            --config p/security-audit --config p/owasp-top-ten --config p/python \
+            --config p/javascript --config p/typescript --config p/react \
+            --exclude tests --exclude .venv --exclude node_modules --exclude dist --exclude build \
+            "${base[@]}" .
