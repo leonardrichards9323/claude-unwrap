@@ -24,6 +24,9 @@ Build a **design tree** of decisions. The **frontier** is every decision whose p
 ## 2. Spec (multi-session work)
 Write it without re-interviewing: problem (their words), solution, a long numbered list of user stories ("As a user, I want..., so that..."), block decisions (use the `block-design` skill), verification decisions (what proves it works), out of scope. Use glossary terms. No file paths or code that will go stale. Save to the Home Repo or a Docs artifact.
 
+## 2b. UX review gate (anything with a GUI)
+If the work has a GUI or is about to build one, nothing leaves this phase until a UX review clears it (the owner, 2026-12-10). Make the prototype or mockup of each primary screen, render it at 390, 1440 and 3440 px, and run `ux-design` section 8: UX contract, a walk of each primary job, all 13 gates including behavioural design and the respect line. Write the record (`UX review: CLEARED` or `BLOCKED`, findings P0-P3) into the spec or `docs/audits/ux/`. In a repo with the team kit, the Design reviewer runs it; otherwise do it yourself, gate by gate. BLOCKED goes back to design. No UI tickets until CLEARED.
+
 ## 3. Tickets
 Split the spec into **tracer bullets**: thin end-to-end slices, each demoable or checkable alone, each sized for one fresh session (~150k tokens). Give each its **blocked by** list. Shared blocks come first so parallel work cannot build them twice in incompatible ways. Show the list (title, blocked by, what it delivers) and iterate with the owner until they approve.
 

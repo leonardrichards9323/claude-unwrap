@@ -61,7 +61,7 @@ Graph run records: every comment on the pull request headed `## Graph run record
         "findings": 2, "findings_must_fix": 0, "disputed_tests": 0, "builder": "Skeeter", "reason": "none",
         "url": "...", "created_at": "..." }],
       "commits_after_first_review": 0,
-      "failed_checks": [{ "name": "Secret scan", "count": 1 }],
+      "failed_checks": [{ "name": "Tests, lint, audit, security analysis", "count": 1 }],
       "must_fix_count": 2,
       "findings": [{
         "source": "issue_comment" | "review" | "review_comment",

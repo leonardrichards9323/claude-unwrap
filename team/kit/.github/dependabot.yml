@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # graphify's own pins decide minor and major tree-sitter versions (scripts/graphify-requirements.txt);
+      # bump graphifyy instead. Patch bumps still arrive. The Home Repo's pip-audit of the kit lock is the CVE net.
+      - dependency-name: tree-sitter*
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

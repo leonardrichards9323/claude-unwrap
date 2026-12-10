@@ -1,8 +1,8 @@
 # Hash-locked install of graphify for scripts/graphify.sh (standards/CODE-GRAPH.md). Do not edit by hand.
 # Regenerate on an approved upgrade: echo graphifyy==<version> > in.txt && uv pip compile --universal --generate-hashes --python-version 3.12 in.txt -o graphify-requirements.txt
-graphifyy==0.9.126 \
-    --hash=sha256:45139c447430cf20c3d912c4f5ebc63bad601f3cb7bea52804191deba7a04b37 \
-    --hash=sha256:dcc43274bcf88ea5fdb41bb681552e741e1df36f24f412a4efc45f74b78ce5d3
+graphifyy==0.9.127 \
+    --hash=sha256:47db9ff91dabcca9b119019629b6e8644b425a405af3e2a6b73a8d00fba30ef1 \
+    --hash=sha256:743a0c2c95b7b4585dfb26501e8109b3585b7a609b6e51ed05a714c73563fe23
     # via -r gin.txt
 networkx==3.7 \
     --hash=sha256:e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0 \

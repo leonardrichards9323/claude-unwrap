@@ -167,8 +167,7 @@ Kit skills reach each code repo through `scripts/sync-team.sh`.
 |---|---|---|---|---|---|---|---|
 | kit-script.check-repo.sh | Deterministic repo checks (a gate) | repo | this repo | script | shared | 0011 | `file:team/kit/scripts/check-repo.sh` |
 | kit-script.collect-signals.sh | Collect the day's signals for the Learn station (ticket 5, 20) | repo | this repo | script | shared | 0011 | `file:team/kit/scripts/collect-signals.sh` |
-| kit-script.graphify-guard.sh | PreToolUse hook (search, read) and SessionStart compact hook (compact) | repo | this repo | script | shared | standards/CODE-GRAPH.md | `file:team/kit/scripts/graphify-guard.sh` |
-| kit-script.graphify-requirements.txt | Hash-locked install list for graphify 0.9.126 | repo | this repo | script | shared | standards/CODE-GRAPH.md | `file:team/kit/scripts/graphify-requirements.txt` |
+| kit-script.graphify-requirements.txt | Hash-locked install list for graphify 0.9.127 | repo | this repo | script | shared | standards/CODE-GRAPH.md | `file:team/kit/scripts/graphify-requirements.txt` |
 | kit-script.graphify-session.sh | SessionStart hook | repo | this repo | script | shared | standards/CODE-GRAPH.md | `file:team/kit/scripts/graphify-session.sh` |
 | kit-script.graphify.sh | The only way to run graphify in a repo: pinned, offline | repo | this repo | script | shared | standards/CODE-GRAPH.md | `file:team/kit/scripts/graphify.sh` |
 | kit-script.is-check-only.sh | Is this pull request rules-only? The Merger's test for the write-back rule (ADR 0011) | repo | this repo | script | shared | 0011 | `file:team/kit/scripts/is-check-only.sh` |

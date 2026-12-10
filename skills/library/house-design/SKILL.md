@@ -22,8 +22,9 @@ The owner's bar, in their words: "beautiful, fluid and premium, polished in ever
 ## Process
 1. Show several directions on one real screen. The owner picks.
 2. Make three variations of the winner. The owner picks again.
-3. Then build. Do not build the whole app in an unchosen look.
-4. **Audit with Impeccable. Not skippable.** On the real rendered page, run `/impeccable audit <url or path>`. Fix every P0 and P1 (use the Impeccable command it names), run it again, then save the report as `docs/audits/design/<YYYY-MM-DD>-<target>.md` with the header lines from `standards/GATES.md` (`gate: design`, `commit:`, `result: pass`, `score:`). No page is "done", shown to the owner as finished, or put in a pull request without this report. Where the engine is unavailable, run the rubric from the pinned `reference/audit.md` by hand and say so in the `tool:` line.
+3. **UX review gate. Not skippable.** Before building, the chosen design (prototype or mockup) gets the UX review from `ux-design` section 8 and must say CLEARED: no open P0 or P1 across the 13 gates, including behavioural design and the respect line.
+4. Then build. Do not build the whole app in an unchosen look.
+5. **Audit with Impeccable. Not skippable.** On the real rendered page, run `/impeccable audit <url or path>`. Fix every P0 and P1 (use the Impeccable command it names), run it again, then save the report as `docs/audits/design/<YYYY-MM-DD>-<target>.md` with the header lines from `standards/GATES.md` (`gate: design`, `commit:`, `result: pass`, `score:`). No page is "done", shown to the owner as finished, or put in a pull request without this report. Where the engine is unavailable, run the rubric from the pinned `reference/audit.md` by hand and say so in the `tool:` line.
 
 ## Quality rules
 - One standout animated moment per page. Everything else quick and subtle. Respect reduced motion.
@@ -38,6 +39,7 @@ The owner's bar, in their words: "beautiful, fluid and premium, polished in ever
 
 ## Done when
 - The four brief inputs are written and the owner picked a direction.
+- The UX review record says CLEARED for the design being built.
 - Every state (empty, loading, error, waiting) renders, with screenshots.
 - Keyboard, contrast, focus and phone width pass; worst-case data does not break layout.
 - Each new dependency has its licence noted.
