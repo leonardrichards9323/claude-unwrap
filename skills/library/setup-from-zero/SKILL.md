@@ -17,15 +17,16 @@ This skill holds no facts about the setup. Every item, its source, its pinned ve
 1. **Be in the Home Repo.** If you are not in a clone of it, clone it with the name in the instruction you were given. Work from its root.
 2. **Read `AGENTS.md`**, then the top of `SETUP.md` ("How to read a row" and "Rules").
 3. **Ask one question and wait: is this the owner's own setup, or a team member's?** For a team member, add `--shared` to every command below: personal rows are left out, without a line each.
-4. **Preview, then install.** Run `bash scripts/setup-install.sh --dry-run` and read the "would:" lines. Then run it without `--dry-run`. It puts the skills in place, and on a PC makes the prototypes folder and sets the compaction limit. It downloads nothing and is safe to run twice.
-5. **Read the check it prints.** Its lists, in its own words:
+4. **Ask the daily ticket count and wait.** First ask which Claude plan the person is on (Pro, Max, Ultra, or a Team seat). Then ask how many tickets the team may start per day, as one question with the recommended answer for their plan first, using the table in `team/kit/docs/agents/daily-ticket-count.md`. Say what the plan allows in one line, that the numbers are starting points, that their own Claude use comes out of the same limits, and that they can change it any time. Before you recommend, read claude.com/pricing again: if the plans there differ from the page's list, say so and recommend from what the pricing page says now. Write only the number (or `none`) into the `daily-ticket-count:` line of `team/kit/stations.template.md` in their Home Repo, so every new project starts from it; their plan stays in the step 9 report and is never written to a file in Git. Each project's setup grill asks again with this as its recommended answer.
+5. **Preview, then install.** Run `bash scripts/setup-install.sh --dry-run` and read the "would:" lines. Then run it without `--dry-run`. It puts the skills in place, and on a PC makes the prototypes folder and sets the compaction limit. It downloads nothing and is safe to run twice.
+6. **Read the check it prints.** Its lists, in its own words:
    - `MISSING` or `DIFFERENT` with `(script)`: read the note on the line, fix the cause, run the install again. `kept:` lines from the install mean a folder or link the person made themselves: ask before removing it.
    - `MISSING` or `DIFFERENT` with `(agent)`, and every id under "For an agent to do or confirm": open the row in `SETUP.md`. First confirm by reading, the way the row says. Do the write the row describes only when it is missing, and only after you asked the person and they said yes: these rows change GitHub or a code repo.
-   - "Left for the person": step 6.
+   - "Left for the person": step 7.
    - "Still owed on the person's own computer": in a cloud session, hand this list over in the report.
-6. **Walk the person through their rows**, one at a time, in the order of the sections in `SETUP.md` (find each id's section there). For each: say what it is in one plain sentence, give the command or the screen the row names, wait for them, move on. A row that says "Nothing to do" is told in one line and not asked. Rows whose facts carry a date are read again where a tool allows it (GitHub settings with `gh api`, the cloud environment with the environment tool) before you repeat them.
-7. **Run `bash scripts/setup-check.sh` again** (with `--shared` for a team member). Exit 0 only means no script-checkable row is wrong. You are done when it exits 0 and every listed row is done, or the person has said to leave it.
-8. **Report** in the chat: what was installed, what the person did, what is left and why, one line per row. Answers the person gave about their accounts stay in that report and are never written to a file in Git. On the owner's own setup only, and on their computer, add one dated line to `wiki/log.md` through a pull request, unless the session ledger already wrote it.
+7. **Walk the person through their rows**, one at a time, in the order of the sections in `SETUP.md` (find each id's section there). For each: say what it is in one plain sentence, give the command or the screen the row names, wait for them, move on. A row that says "Nothing to do" is told in one line and not asked. Rows whose facts carry a date are read again where a tool allows it (GitHub settings with `gh api`, the cloud environment with the environment tool) before you repeat them.
+8. **Run `bash scripts/setup-check.sh` again** (with `--shared` for a team member). Exit 0 only means no script-checkable row is wrong. You are done when it exits 0 and every listed row is done, or the person has said to leave it.
+9. **Report** in the chat: what was installed, what the person did, what is left and why, one line per row. Answers the person gave about their accounts stay in that report and are never written to a file in Git. On the owner's own setup only, and on their computer, add one dated line to `wiki/log.md` through a pull request, unless the session ledger already wrote it.
 
 ## Never
 - Type, paste, print or store a key, token or password. The person enters secrets in the screen the row names.
@@ -42,4 +43,4 @@ A change to the setup is a pull request to the Home Repo with the changed files,
 ## Done when
 - `bash scripts/setup-check.sh` (with `--shared` for a team member) exits 0.
 - Every row the check listed is done, confirmed, or left on the person's word.
-- The person has the report from step 8.
+- The person has the report from step 9.

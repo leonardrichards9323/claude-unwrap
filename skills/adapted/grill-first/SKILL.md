@@ -22,6 +22,9 @@ Look up facts yourself (memory, Home Repo, repo files, connectors) instead of as
 - Keep working on the recommended option while they answer, unless the step is a one-way door.
 - Stop when the tree is walked. Do not pad.
 
+## Setting up a project: always ask the daily ticket count
+When a project is being set up (a new repo, a new product, or the team kit synced into a repo for the first time), the grill always asks: how many tickets may the team start per day in this project? Ask which Claude plan they are on only if memory and the Home Repo do not say. Recommend from the table in `team/kit/docs/agents/daily-ticket-count.md` (copied to `docs/agents/` in every code repo), with the Home Repo's `team/kit/stations.template.md` value as the default and the plan facts read again from claude.com/pricing. Options: the recommended number, a lower one, a higher one, and `none` (the plan's limit is the only brake). The answer goes into the repo's `stations.md` line `daily-ticket-count:` before the first ticket. Never assume a number or carry one over from another project.
+
 ## 4. Record
 Write every answer where the next session finds it: the design doc (`grill-with-ui` writes `docs/<topic>-design.md`), the spec, project memory, or the Home Repo wiki. Then continue the calling skill (build-flow step 2, block-design, or the task).
 

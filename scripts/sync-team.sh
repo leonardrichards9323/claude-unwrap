@@ -127,6 +127,6 @@ echo "  Code graph: scripts/graphify-session.sh, .graphifyignore (write once); a
 echo "  Appended to .gitignore if missing: corrections/queue.jsonl, corrections/queue.jsonl.1, signals/, graphify-out/"
 echo "  Never synced: .github/workflows/gates-repo.yml (this repo's own CI jobs), .github/dependabot.yml once it exists, standards/rules.d/ (this repo's learned rules, data applied by scripts/run-rules.sh from scripts/check-repo.sh)"
 echo "  Per repo (write once): stations.md ($stations)"
-[ "$stations" = "existing, left alone" ] || echo "  REMINDER: fill in stations.md for this repo (commands, folders, what each station means) before the first graph run."
+[ "$stations" = "existing, left alone" ] || echo "  REMINDER: fill in stations.md for this repo (commands, folders, what each station means, and the daily-ticket-count the owner chose in the setup grill) before the first graph run."
 echo "Not synced (per repo, write once): AGENTS.md or CLAUDE.md 'Agent skills' block, .github/CODEOWNERS, docs/security/*.md"
 echo "Labels: scripts/sync-labels.sh <owner>/<repo>"

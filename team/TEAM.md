@@ -91,8 +91,8 @@ Type labels: `spec`, `bug`, `enhancement`, `security`, `chore`.
 
 ## Brakes
 
-- No daily ticket cap (the owner, 2026-11-26). The plan's usage limit is the brake. No paid extra usage.
-- Parallel runs (the owner, 2026-12-01): one ticket per session, many sessions at once. The coordinator starts a thread for every unblocked `ready-for-agent` ticket, up to 5 in parallel, and starts none while 10 or more pull requests wait for the owner to merge.
+- Daily ticket count: each repo's `stations.md` has a `daily-ticket-count:` line, chosen by the owner when the project is set up (the owner, 2026-12-10; how to choose: `docs/agents/daily-ticket-count.md`). Agents never set or change it. The owner's repos default to `none` (no count; the owner, 2026-11-26): the plan's usage limit is the brake. No paid extra usage.
+- Parallel runs (the owner, 2026-12-01): one ticket per session, many sessions at once. The coordinator starts a thread for every unblocked `ready-for-agent` ticket, up to 5 in parallel, and starts none while 10 or more pull requests wait for the owner to merge or once the repo's daily ticket count is reached.
 - A ticket gets at most 3 fix rounds, whether the red came from the Merge script or from review. After that it goes to `ready-for-human` with a plain-English summary.
 - A run never skips, disables or weakens a test or a gate to get a green result.
 - No agent merges (2026-12-01). The owner merges every pull request. No run deploys to production and never sends anything to a customer.
