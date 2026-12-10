@@ -9,7 +9,7 @@ One run does one ticket and ends. You start with no memory: everything you need 
 
 ## 1. Check the brakes
 - Read `docs/agents/issue-tracker.md` for the tracker commands.
-- Count issues across the team's repos that got the `in-progress` label today (America/New_York). If 10 or more, stop and report "daily cap reached". The owner set the cap; only they change it.
+- Read the `daily-ticket-count:` line from the default branch's `stations.md` (`docs/agents/daily-ticket-count.md`). If it is a number, count the issues in this repo that got the `in-progress` label today (America/New_York); at that number or more, stop and report "daily ticket count reached". `none` means no count. A missing line, or any other value, counts as `none`, and the report says "daily-ticket-count not set in stations.md: ask the owner to choose". Only the owner sets or changes the number; never edit the line.
 - If an open `security` issue in this repo is labelled `ready-for-human`, stop and report it. An open incident pauses the repo.
 
 ## 2. Pick

@@ -9,7 +9,7 @@ The owner skims. One message, plain English, under 150 words unless something is
 
 ## Gather (facts only, from GitHub and the wiki)
 - Pull requests merged, opened and waiting on them since the last brief, per repo.
-- Tickets started today against the daily cap, and tickets blocked.
+- Tickets started today per repo against that repo's `daily-ticket-count` in `stations.md` ("no count" for `none`, "not set" when the line is missing), and tickets blocked.
 - Issues labelled `ready-for-human` or `needs-info`: these are theirs.
 - Gates failing on the default branch. Open `security` issues.
 - Days left to the current launch date and whether the ticket burn rate fits it.

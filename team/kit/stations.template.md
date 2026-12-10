@@ -4,7 +4,7 @@ Copy to `stations.md` in the repo root and fill in each line. The work graph is 
 
 | Station | What it means in this repo |
 |---|---|
-| Plan | Where specs and tickets live, who approves, ticket fields required |
+| Plan | Where specs and tickets live, who approves, ticket fields required, and the daily ticket count the owner chose at setup |
 | Build | Branch name, gate commands the Builder runs before pushing |
 | Test | Test command, folder for the Tester's acceptance tests, fixtures allowed |
 | Merge | The command that combines the Builder's and Tester's branches and runs tests and gates. Exit 0 green, 1 red, 2 setup error, 3 needs-human (protected path, merge commit, or Git state changed by the tests) |
@@ -40,6 +40,7 @@ acceptance-test-pattern: ^def test_
 red-proof-command: pytest -q tests/acceptance
 verifier-login: <the repo's verifier GitHub account>
 auto-merge-tickets: off
+daily-ticket-count: <ask at setup: a number, or none>
 design-paths: (^|/)web/|\.(css|tsx)$
 design-capture-command: bash web/scripts/design-capture.sh
 ```
@@ -47,6 +48,8 @@ design-capture-command: bash web/scripts/design-capture.sh
 `red-proof-command` is optional: the command that runs only the acceptance tests. With it, the merge station runs it once more without the ticket's code and requires it to fail, so tests that would pass anyway are caught (`docs/agents/graph.md`, "Red proof"). Leave it out for a repo with no acceptance tests yet.
 
 `verifier-login` is optional: the one GitHub account whose `## Verdict` comments count (`docs/agents/graph.md`, "Verdict comment format"). It is a separate Read-role account (it can read and comment, nothing else) that only the verify environment holds a token for; the owner creates it. Without the line no verdict counts in this repo. Read only from the default branch, never from a pull request.
+
+`daily-ticket-count` is required for a new repo: how many tickets may start in this repo in one day, a whole number or `none`. The owner chooses it in the setup grill; agents never set or change it. Until they do, the placeholder counts as missing, which means no count and a reminder in every `run-next-ticket` report. How to help them choose by Claude plan: `docs/agents/daily-ticket-count.md`.
 
 `design-paths` and `design-capture-command` are optional and drive the design gate: which changed files bring in the Design reviewer, and the command that leaves screenshots of the pull request head in `$DESIGN_OUT` (`docs/agents/graph.md`, "The design gate").
 

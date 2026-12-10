@@ -19,6 +19,7 @@ Build a **design tree** of decisions. The **frontier** is every decision whose p
 - A question that depends on an unanswered one waits for a later round.
 - Challenge fuzzy or overloaded words against `GLOSSARY.md` ("by 'lead' do you mean a company or a person?"). Add resolved terms to the glossary as they settle.
 - Offer an ADR only when a decision is hard to reverse, surprising without context, and a real trade-off.
+- Project setup: the grill always includes the daily ticket count (how many tickets the team may start per day in this project), with a recommendation tied to their Claude plan (`grill-first`, "Setting up a project"). It goes into `stations.md` as `daily-ticket-count:` before step 4.
 - Done when the frontier is empty and the owner confirms shared understanding. Do not build before that.
 
 ## 2. Spec (multi-session work)
