@@ -5,7 +5,7 @@
 #   god-nodes, cycles, update, --version)
 #   bash scripts/graphify.sh --install            (used by graphify-session.sh)
 set -u
-GRAPHIFY_VERSION="0.9.126"   # pinned; upgrade only after a review (standards/CODE-GRAPH.md)
+GRAPHIFY_VERSION="0.9.127"   # pinned; upgrade only after a review (standards/CODE-GRAPH.md)
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 req="$here/graphify-requirements.txt"
 base="${GRAPHIFY_HOME:-$HOME/.cache/graphify}"

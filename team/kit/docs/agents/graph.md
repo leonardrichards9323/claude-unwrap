@@ -216,4 +216,4 @@ design-capture-command: bash web/scripts/design-capture.sh
 
 This review sits beside the Impeccable design audit release gate (`standards/GATES.md`), not in place of it: the Builder still attaches the audit report, the Code reviewer checks it is there, and the Design reviewer reads it and carries any open P0 or P1 into its own findings.
 
-Outside pull requests the same review is a standing rule (`docs/agents/TEAM.md`, Standing rules): any UI a session shows the owner is checked first and goes out with `Design check: passed, N notes`.
+Outside pull requests there is no review step: a session builds UI with the `ui-design` and `ux-design` skills and looks at its own renders before showing the owner (2026-12-09).

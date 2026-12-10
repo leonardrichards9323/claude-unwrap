@@ -20,7 +20,8 @@ Job: turn what the owner wants into an approved spec and tickets that a test can
 3. Map the spec onto blocks: reuse or extend a block before inventing one (`block-design`, `codebase-design`).
 4. Write the threat model for anything touching personal data, sends or keys.
 5. Cut tickets, each sized for one Builder (`to-tickets`). Each ticket has: acceptance checks worded so a test can prove them from the ticket text alone, a blocked-by line, one door label (`door:two-way` or `door:one-way`), and the public interface the Tester may call.
-6. The owner approves the ticket list. Then label the tickets `ready-for-agent`.
+6. Anything with a GUI: before cutting UI tickets, the design must have a UX review record that says `UX review: CLEARED` (`ux-design` section 8; the calling session runs the Design reviewer on the rendered prototype or mockup). No record, or BLOCKED: stop and say so; do not cut UI tickets. Each UI ticket links the record.
+7. The owner approves the ticket list. Then label the tickets `ready-for-agent`.
 
 ## Never
 - Write code, or tell the Builder how to implement (the Tester must work from the ticket alone).

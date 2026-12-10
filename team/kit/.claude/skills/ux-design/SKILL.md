@@ -1,6 +1,6 @@
 ---
 name: ux-design
-description: Top-tier user experience design and usability review - jobs, flows, information architecture, navigation, forms, feedback, errors, empty states, writing, accessibility, and AI-assistant UX (drafts, review, trust). Use whenever you design, build or review a screen, flow, form, dashboard, settings page, onboarding, approval queue, email or chat flow, or any feature a person must operate, and whenever someone asks is this easy to use, users are confused, audit the UX, usability, or walk through the flow. Also use as the UX half of a design review.
+description: Top-tier user experience design and usability review - jobs, flows, information architecture, navigation, forms, feedback, errors, empty states, writing, accessibility, and AI-assistant UX (drafts, review, trust). Use whenever you design, build or review a screen, flow, form, dashboard, settings page, onboarding, approval queue, email or chat flow, or any feature a person must operate, and whenever someone asks is this easy to use, users are confused, audit the UX, usability, or walk through the flow. Also use as the UX half of a design review, and as the mandatory UX review that clears any GUI before it leaves the prototype or design phase (section 8).
 ---
 
 # UX design
@@ -53,6 +53,20 @@ The trunk test (Krug): dropped on any screen, can the user say what product this
 
 Cognitive load: at any decision point, more than about four competing options or pieces of information to hold in mind is a problem. Group, sequence or hide the rest.
 
+## 3b. How people decide (behavioural design)
+
+Read `references/behavioral-design.md`. People take defaults, speed up near the finish, value what they made, react more to losses than gains, and judge each number against the one before it. Use that to help the person finish their own job, never to push them into something they would not choose:
+
+1. **Smart defaults.** Pre-fill every field that has a likely value; the job becomes check and adjust. Show what the defaults lead to on the button ("Write up 3 jobs").
+2. **Real progress.** Count work already done ("Step 2 of 5", never 0%) and keep the finish line in view. Progress must be true.
+3. **Value first.** Show a real result before asking for setup, data, money or effort. Never blur a result the person already produced behind a gate.
+4. **Investment before commitment.** Let people shape something of theirs (voice, first rule, first list) before the commit step, and never lose it.
+5. **Honest loss framing.** Name the concrete cost of not acting, with real names and dates. Neutral way out ("Not now"), never shaming.
+6. **Context for every number.** A cost, count or score sits next to its honest reference (budget, last week, team median).
+7. **Peak and end.** A clear, specific done state; fix the worst moment first.
+
+The respect line is absolute: no confirmshaming, invented urgency, fake progress, harmful pre-selection, hard-to-find opt-outs, nagging, or misleading anchors. These are P0 or P1 (gate 13), internal tools included.
+
 ## 4. Interaction, forms and feedback
 
 Read `references/interaction.md` for the detailed rules. The ones that fail most often:
@@ -94,15 +108,44 @@ Severity:
 
 Weigh frequency, impact and persistence: a small annoyance on the action a user takes 200 times a day can be a P1. P0 and P1 block (the owner, 2026-11-28).
 
+## 8. The UX review gate (mandatory for every GUI)
+
+Any project, ticket or chat that has a GUI or is about to build one (app screen, web page, dashboard, mockup, prototype, clickable artifact, email or chat flow a person operates) gets a UX review that clears it before it leaves the prototype or design phase (the owner, 2026-12-10). Nothing with a GUI is ticketed for build, built or shown as final until the review says CLEARED.
+
+When it runs:
+1. **Design clearance** - at the end of the prototype or design phase, on the rendered prototype, mockup or screen designs, before tickets are cut or a build starts. This is the gate the owner asked for.
+2. **Pull request** - the Design reviewer on every pull request that changes UI files (unchanged).
+3. **Release** - the Impeccable design audit before it ships (`standards/GATES.md`, unchanged).
+
+What the design clearance checks: the UX contract (section 1) for each role's top jobs; a walk of each job on the rendered screens at phone (390 px), laptop (1440 px) and ultrawide (3440 px); all 13 gates in `references/ux-gates.md`, including gate 13 (behavioural design and the respect line).
+
+Who runs it: in a repo with the team kit, the Design reviewer (fresh context) on the renders; in a chat with no reviewer agent, the session itself, writing out every gate rather than skimming. Either way the verdict is written down.
+
+The record (in the spec, the ticket or `docs/audits/ux/YYYY-MM-DD-<target>.md`):
+
+```
+UX review: CLEARED | BLOCKED
+Target: <what, which version or commit>
+Date: <YYYY-MM-DD>
+Reviewer: <who>
+Viewports: 390, 1440, 3440 (light and dark if themed)
+Findings: P0 n, P1 n, P2 n, P3 n
+<one finding per line in the format above>
+```
+
+CLEARED means no open P0 or P1. A BLOCKED design goes back to design; P2 and P3 findings become tickets or notes. A change to an already-cleared design that adds a screen or changes a primary job needs a new clearance; copy and polish do not.
+
 ## Done when
 - Each role's primary job can be started, done, confirmed and recovered on every required viewport.
 - Every outward or destructive action names its consequence and is confirmed or undoable.
 - Empty, loading, error, partial and success states exist and tell the user what to do next.
 - Keyboard-only and screen-reader walkthroughs of the primary job pass.
 - Findings and fixes are written in the format above.
+- The UX review record says CLEARED before the design leaves the prototype or design phase.
 
 ## References
-- `references/ux-gates.md` - the twelve gates, with fail signs.
+- `references/ux-gates.md` - the thirteen gates, with fail signs.
+- `references/behavioral-design.md` - how people decide: defaults, progress, value first, investment, loss framing, anchoring, peak-end, and the respect line.
 - `references/interaction.md` - forms, feedback, navigation, keyboard, touch, performance feel.
 - `references/ai-product-ux.md` - human-AI interaction rules for drafts, replies and assistants.
 - `references/sources.md` - sources and credits.

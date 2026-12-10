@@ -27,7 +27,9 @@ kit="$here/team/kit"
 # .github/workflows/gates-repo.yml, which is never synced. Checked before the first write.
 jobs_of() { awk '/^jobs:/{j=1;next} j&&/^[^ #]/{j=0} j&&/^  [A-Za-z0-9_-]+:[ ]*$/{sub(/^  /,"");sub(/:.*/,"");print}' "$1" | sort -u; }
 if [ -f "$target/.github/workflows/gates.yml" ]; then
-  lost=$(comm -23 <(jobs_of "$target/.github/workflows/gates.yml") <(jobs_of "$kit/.github/workflows/gates.yml"))
+  # Jobs the kit itself once had and folded into its one job (2026-12-07) are not a repo's own jobs.
+  retired_kit_jobs="repo-checks secrets semgrep"
+  lost=$(comm -23 <(jobs_of "$target/.github/workflows/gates.yml") <(jobs_of "$kit/.github/workflows/gates.yml") | grep -vxF -f <(printf '%s\n' $retired_kit_jobs) || true)
   if [ -n "$lost" ]; then
     echo "Refusing to sync: the target's .github/workflows/gates.yml has jobs the kit's copy lacks, and the sync would delete them:"
     printf '%s\n' "$lost" | sed 's/^/  /'
@@ -76,7 +78,7 @@ cp "$here/standards/CODE-GRAPH.md" "$target/standards/CODE-GRAPH.md"
 # Code graph ignore list (standards/CODE-GRAPH.md): written once, then per repo.
 [ -f "$target/.graphifyignore" ] || cp "$kit/.graphifyignore" "$target/.graphifyignore"
 mkdir -p "$target/styles/DeSlop"; cp "$here"/styles/DeSlop/*.yml "$target/styles/DeSlop/"; [ -f "$target/.vale.ini" ] || cp "$here/.vale.ini" "$target/.vale.ini"
-mkdir -p "$target/docs/audits/design" "$target/docs/audits/security" "$target/docs/audits/slop"
+mkdir -p "$target/docs/audits/design" "$target/docs/audits/security" "$target/docs/audits/slop" "$target/docs/audits/ux"
 cp "$here/team/TEAM.md" "$target/docs/agents/TEAM.md"
 { echo "<!-- Read-only copy of the Home Repo GLOSSARY.md. Do not edit here. -->"; cat "$here/GLOSSARY.md"; } > "$target/GLOSSARY.md"
 
@@ -96,6 +98,8 @@ for f in "$kit"/docs/agents/*; do
 done
 # TEAM-v2.md was promoted to TEAM.md (lean setup audit, 2026-12-01). Remove a stale copy.
 rm -f "$target/docs/agents/TEAM-v2.md"
+# The graphify reminder hook was retired (standards/CODE-GRAPH.md rule 7, 2026-12-10). Remove a stale copy.
+rm -f "$target/scripts/graphify-guard.sh"
 # Corrections capture (team/kit/corrections/README.md): the hook script and its README.
 mkdir -p "$target/corrections"
 cp "$kit"/corrections/* "$target/corrections/"; chmod +x "$target/corrections/capture-correction.sh"
@@ -119,7 +123,7 @@ echo "  Synced (kit owns these, do not edit in the target):"
 echo "    .claude/skills/, .claude/agents/, .claude/workflows/, routines/, docs/agents/ (incl. TEAM.md),"
 echo "    docs/templates/, scripts/ (all kit scripts, incl. run-rules.sh), corrections/ (capture hook), .github gates and templates, CODING_STANDARDS.md, standards/SECURITY.md, standards/GATES.md, standards/CODE-GRAPH.md, GLOSSARY.md"
 echo "  Release gates: scripts/release-gates.sh and scripts/slop-check.sh (standards/GATES.md); add the hook lines from GATES.md to this repo's .claude/settings.json"
-echo "  Code graph: scripts/graphify-session.sh and scripts/graphify-guard.sh, .graphifyignore (write once); add the hook lines and the CLAUDE.md block from standards/CODE-GRAPH.md"
+echo "  Code graph: scripts/graphify-session.sh, .graphifyignore (write once); add the SessionStart hook line and the CLAUDE.md block from standards/CODE-GRAPH.md (no reminder hooks)"
 echo "  Appended to .gitignore if missing: corrections/queue.jsonl, corrections/queue.jsonl.1, signals/, graphify-out/"
 echo "  Never synced: .github/workflows/gates-repo.yml (this repo's own CI jobs), .github/dependabot.yml once it exists, standards/rules.d/ (this repo's learned rules, data applied by scripts/run-rules.sh from scripts/check-repo.sh)"
 echo "  Per repo (write once): stations.md ($stations)"

@@ -49,7 +49,8 @@ A gate is never skipped by editing a report. A report is written by running the 
 
 | Moment | Who | What |
 |---|---|---|
-| Any screen or page is "done" (house-design step 4) | the agent building it | `/impeccable audit` on the real rendered page, fix P0 and P1, re-run, save the report. Not optional, not deferrable to "later" |
+| Prototype or design phase ends, for anything with a GUI (before UI tickets are cut or a UI build starts) | the Design reviewer in a repo; the session itself in a chat | UX review per `ux-design` section 8 on the rendered prototype or mockup: UX contract, every gate including 13 (behavioural design, respect line), at 390, 1440 and 3440 px. Record `UX review: CLEARED` in `docs/audits/ux/<YYYY-MM-DD>-<target>.md`, the spec or the chat. BLOCKED goes back to design. The owner, 2026-12-10 |
+| Any screen or page is "done" (house-design step 5) | the agent building it | `/impeccable audit` on the real rendered page, fix P0 and P1, re-run, save the report. Not optional, not deferrable to "later" |
 | A pull request is opened for UI work | the Builder | the design report is in the pull request; the Reviewer checks it (`REVIEW_STANDARDS.md`, Design work) |
 | Staging deploy and production release (`release` skill) | Release (Hank) | `scripts/release-gates.sh check` must exit 0 for the exact commit, else the release note says which gate is red and the release waits |
 | Anything sent to a client or the public from any project (copy, a document, a page) | the agent doing it | slop check on the text; design audit if it renders |
@@ -82,7 +83,7 @@ The Stop hook is separate from this reminder and does block (lean setup audit, t
 "Stop": [{"hooks": [{"type": "command", "command": "bash \"${CLAUDE_PROJECT_DIR}/scripts/stop-check.sh\"", "timeout": 600}]}]
 ```
 
-Semgrep also runs in CI on every pull request (kit `gates.yml`, job `Semgrep security scan`), failing on findings the change adds.
+Semgrep also runs in CI on every pull request (kit `gates.yml`, step `Semgrep security scan` of the job `Tests, lint, audit, security analysis`), failing on findings the change adds.
 
 ## Running each audit
 

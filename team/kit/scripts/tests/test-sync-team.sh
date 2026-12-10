@@ -18,6 +18,13 @@ expect_has "$out" "postgres" "names the job that would be lost"
 cmp -s "$tgt/.github/workflows/gates.yml" "$T/gates-before" && ok || no "the sync overwrote gates.yml anyway"
 [ ! -d "$tgt/.claude" ] && ok || no "the sync wrote files before refusing"
 
+# The kit's own jobs from before the fold into one job (repo-checks, secrets, semgrep; 2026-12-07)
+# are not a repo's own: a target that still has them syncs, and gets the kit's one job.
+new_target g4; mkdir -p "$tgt/.github/workflows"
+printf 'name: gates\non: [pull_request]\njobs:\n  repo-checks:\n    runs-on: x\n  secrets:\n    runs-on: x\n  python:\n    runs-on: x\n  semgrep:\n    runs-on: x\n' > "$tgt/.github/workflows/gates.yml"
+out=$(bash "$sync" "$tgt" 2>&1); expect_rc 0 $? "a target with the kit's retired jobs syncs"
+cmp -s "$tgt/.github/workflows/gates.yml" "$kit_scripts/../.github/workflows/gates.yml" && ok || no "gates.yml is not the kit's after the sync"
+
 # A repo's own dependabot.yml is kept; a missing one is created from the kit.
 new_target g2; mkdir -p "$tgt/.github"; echo "version: 2 # mine" > "$tgt/.github/dependabot.yml"
 out=$(bash "$sync" "$tgt" 2>&1); expect_rc 0 $? "a target with its own dependabot.yml syncs"
